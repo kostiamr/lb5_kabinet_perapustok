@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}Кабінет перепусток{% endblock %}</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'passes/style.css' %}">
+</head>
+<body>
+<header class="header">
+  <div class="container header-content">
+    <h1>🏢 Кабінет перепусток</h1>
+    <nav class="nav">
+      <a href="{% url 'passes' %}" class="nav-link">Перепустки</a>
+      <a href="{% url 'employees' %}" class="nav-link">Співробітники</a>
+      <a href="{% url 'logs' %}" class="nav-link">Журнал</a>
+
+      <div class="user-info">
+        {% if request.user.is_authenticated %}
+        <span>👤 {{ request.user.username }} ({{ request.user.is_staff|yesno:"admin,user" }})</span>
+        <form action="{% url 'logout' %}" method="post" style="display:inline;">
+          {% csrf_token %}
+          <button class="logout-btn" type="submit">🚪 Вийти</button>
+        </form>
+        {% else %}
+        <a href="{% url 'login' %}" class="login-btn">Увійти</a>
+        {% endif %}
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main class="main container">
+  {% for message in messages %}
+  <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+  {% endfor %}
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+  <div class="container">
+    © Варіант 28 — ІС «Кабінет перепусток».
+  </div>
+</footer>
+</body>
+</html>

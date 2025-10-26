@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Вхід{% endblock %}
+{% block content %}
+<div class="card" style="max-width:480px;margin:0 auto;">
+  <div class="card-header"><h2>🔑 Вхід</h2></div>
+  <form method="post" action="{% url 'login' %}" class="form">
+    {% csrf_token %}
+    <div class="form-group">
+      <label class="form-label">Логін</label>
+      <input type="text" name="username" autofocus required class="form-control" placeholder="username">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Пароль</label>
+      <input type="password" name="password" required class="form-control" placeholder="password">
+    </div>
+    <button class="btn btn-primary">Увійти</button>
+  </form>
+</div>
+{% endblock %}

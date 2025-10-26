@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Співробітники{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="card-header"><h2>👥 Співробітники</h2></div>
+  <div class="table-responsive">
+    <table class="table">
+      <thead><tr><th>ID</th><th>Фото</th><th>ПІБ</th><th>Посада</th><th>Дії</th></tr></thead>
+      <tbody>
+      {% for e in employees %}
+      <tr>
+        <td>{{ e.id }}</td>
+        <td>{% if e.photo %}<img src="{{ e.photo.url }}" class="photo-preview-sm" alt="">{% endif %}</td>
+        <td>{{ e.full_name }}</td>
+        <td>{{ e.position|default:"—" }}</td>
+        <td class="actions">
+          {% if is_admin %}
+          <a href="{% url 'employee_edit' e.id %}" class="btn btn-primary btn-sm">✏️ Редагувати</a>
+          <form method="post" action="{% url 'employee_delete' e.id %}" style="display:inline;">
+            {% csrf_token %}
+            <button class="btn btn-danger btn-sm" onclick="return confirm('Видалити співробітника?')">🗑️ Видалити</button>
+          </form>
+          {% else %}<span class="text-muted">Перегляд</span>{% endif %}
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5" class="text-center text-muted">Порожньо</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% if is_admin %}
+<a href="{% url 'employee_create' %}" class="btn btn-primary">➕ Додати співробітника</a>
+{% endif %}
+{% endblock %}

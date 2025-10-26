@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="card-header"><h2>{{ title }}</h2></div>
+  <form method="post" enctype="multipart/form-data" class="form">
+    {% csrf_token %}
+    {% for field in form %}
+    <div class="form-group">
+      <label class="form-label">{{ field.label }}</label>
+      {{ field }}
+      {% if field.errors %}<div class="error-text">{{ field.errors }}</div>{% endif %}
+      {% if field.help_text %}<small class="help-text">{{ field.help_text }}</small>{% endif %}
+    </div>
+    {% endfor %}
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit">💾 Зберегти</button>
+      <a class="btn btn-ghost" href="javascript:history.back()">↩️ Скасувати</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

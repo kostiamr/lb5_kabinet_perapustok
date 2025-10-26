@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Перепустки{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="card-header"><h2>📋 Перепустки</h2></div>
+
+  <form method="get" class="search-box">
+    <input type="text" name="q" class="search-input" placeholder="Пошук за номером або ПІБ…" value="{{ q|default:'' }}">
+  </form>
+
+  <div class="table-responsive">
+    <table class="table">
+      <thead>
+      <tr>
+        <th>ID</th><th>Фото</th><th>Номер</th><th>Тип</th><th>Статус</th><th>Співробітник</th><th>Дії</th>
+      </tr>
+      </thead>
+      <tbody>
+      {% for p in passes %}
+      <tr>
+        <td>{{ p.id }}</td>
+        <td>
+          {% if p.employee and p.employee.photo %}
+          <img src="{{ p.employee.photo.url }}" class="photo-preview-sm" alt="">
+          {% endif %}
+        </td>
+        <td><strong>{{ p.number }}</strong></td>
+        <td><span class="badge badge-{{ p.type }}">{{ p.get_type_display }}</span></td>
+        <td><span class="badge badge-{{ p.status }}">{{ p.get_status_display }}</span></td>
+        <td>
+          {% if p.employee %}{{ p.employee.full_name }}{% else %}<span class="text-muted">—</span>{% endif %}
+        </td>
+        <td class="actions">
+          {% if is_admin %}
+          <a href="{% url 'pass_edit' p.id %}" class="btn btn-primary btn-sm">✏️ Редагувати</a>
+          <form method="post" action="{% url 'pass_delete' p.id %}" style="display:inline;">
+            {% csrf_token %}
+            <button class="btn btn-danger btn-sm" onclick="return confirm('Видалити перепустку?')">🗑️ Видалити</button>
+          </form>
+          {% else %}<span class="text-muted">Перегляд</span>{% endif %}
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="7" class="text-center text-muted">Порожньо</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% if is_admin %}
+<a href="{% url 'pass_create' %}" class="btn btn-primary">➕ Створити нову перепустку</a>
+{% endif %}
+{% endblock %}
